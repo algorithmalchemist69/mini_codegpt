@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+.env
+.venv/
+venv/
+
+checkpoints/
+data/cache/
+runs/
+wandb/
+*.log
+*.pt
+*.pth
+*.ckpt
+*.tfevents.*

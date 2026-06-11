@@ -1,0 +1,41 @@
+# Mini-CodeGPT Configuration — trains comfortably on M4 Pro (~3-4 hours)
+experiment_name: codegpt_small
+
+data:
+  dataset: code_search_net        # HuggingFace dataset
+  language: python
+  max_train_samples: 80000        # subset for feasible training
+  max_val_samples: 5000
+  context_len: 256                # tokens per training chunk
+  num_workers: 4
+
+tokenizer:
+  vocab_size: 8000                # BPE merges on top of 256 byte vocab
+  save_path: tokenizer/tokenizer.json
+
+model:
+  vocab_size: 8000                # set from tokenizer at runtime
+  context_len: 256
+  embed_dim: 384
+  num_heads: 6
+  num_layers: 6
+  mlp_ratio: 4
+  dropout: 0.1
+  bias: true
+
+training:
+  epochs: 20
+  batch_size: 64
+  base_lr: 0.0003
+  min_lr: 0.00003
+  weight_decay: 0.1
+  warmup_epochs: 2
+  grad_clip: 1.0
+  optimizer: adamw
+  betas: [0.9, 0.95]
+
+logging:
+  log_every: 100
+  save_every: 5
+  tensorboard: true
+  generate_every: 1               # generate sample every N epochs
